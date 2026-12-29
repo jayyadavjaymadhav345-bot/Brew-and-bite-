@@ -718,15 +718,137 @@
   </div>
 
   <script>
-    // Real client ke liye yahan unka WhatsApp number 91 ke saath daalna (e.g. "9198XXXXXXXX")
-    const WHATSAPP_NUMBER = "";
-
-    const MENU = [
-      {
-        cat: "Hot Coffee",
-        items: [
-          { id: "hc1", name: "Hot Cappuccino", price: 110, best: true, desc: "Rich espresso topped with velvety steamed milk foam" },
-          { id: "hc2", name: "Classic Espresso", price: 90, desc: "Bold single-origin roasted espresso shot" },
-          { id: "hc3", name: "Cafe Latte", price: 130, desc: "Smooth espresso blended with creamy steamed milk" },
-          { id: "hc4", name: "Cafe Mocha", price: 140, desc: "Espresso mixed with dark cocoa & frothed milk" },
-          { id: "hc5", name: "Caramel Macchiato", price: 160, desc: "Layered 
+const WHATSAPP_NUMBER = "";
+const MENU = [
+  { cat: "Hot Coffee", items: [
+    { id: "hc1", name: "Hot Cappuccino", price: 110, best: true, desc: "Rich espresso topped with velvety steamed milk foam" },
+    { id: "hc2", name: "Classic Espresso", price: 90, desc: "Bold single-origin roasted espresso shot" },
+    { id: "hc3", name: "Cafe Latte", price: 130, desc: "Smooth espresso blended with creamy steamed milk" },
+    { id: "hc4", name: "Cafe Mocha", price: 140, desc: "Espresso mixed with dark cocoa & frothed milk" },
+    { id: "hc5", name: "Caramel Macchiato", price: 160, desc: "Layered espresso drizzled with warm salted caramel" }
+  ]},
+  { cat: "Cold Coffee", items: [
+    { id: "cc1", name: "Cold Coffee (Classic)", price: 120, best: true, desc: "Thick, frothy cafe-style chilled coffee" },
+    { id: "cc2", name: "Hazelnut Iced Latte", price: 160, best: true, desc: "Chilled espresso, roasted hazelnut & cold milk over ice" },
+    { id: "cc3", name: "Iced Americano", price: 110, desc: "Crisp double espresso poured over chilled water & ice" },
+    { id: "cc4", name: "Mocha Choco Frappe", price: 165, desc: "Blended iced coffee with dark chocolate & choco chips" },
+    { id: "cc5", name: "Brownie Cold Coffee", price: 180, desc: "Signature cold coffee blended with fudgy brownie chunks" }
+  ]},
+  { cat: "Shakes & Coolers", items: [
+    { id: "sc1", name: "KitKat Thick Shake", price: 150, desc: "Crunchy KitKat blended with rich vanilla ice cream" },
+    { id: "sc2", name: "Oreo Crumble Shake", price: 150, best: true, desc: "Creamy milk shake loaded with crushed Oreo cookies" },
+    { id: "sc3", name: "Belgian Chocolate Shake", price: 170, desc: "Thick dark chocolate shake with cocoa drizzle" },
+    { id: "sc4", name: "Virgin Mint Mojito", price: 110, desc: "Fresh muddled mint, lime & sparkling fizz" },
+    { id: "sc5", name: "Peach Iced Tea", price: 110, desc: "Refreshing brewed black tea infused with juicy peach" }
+  ]},
+  { cat: "Sandwiches & Burgers", items: [
+    { id: "sb1", name: "Classic Grilled Cheese Sandwich", price: 140, best: true, desc: "Golden butter-toasted bread filled with melted cheese & herbs" },
+    { id: "sb2", name: "Paneer Tikka Grilled Sandwich", price: 170, best: true, desc: "Smoky spiced paneer tikka, peppers & mint mayo" },
+    { id: "sb3", name: "Veg Club Triple Decker", price: 180, desc: "Three-layer toasted club with veggies, cheese & coleslaw" },
+    { id: "sb4", name: "Crispy Veg Cheese Burger", price: 130, desc: "Crunchy herb patty, lettuce, cheddar slice & house sauce" },
+    { id: "sb5", name: "Peri-Peri Paneer Burger", price: 160, desc: "Spiced grilled paneer fillet with smoky peri-peri mayo" }
+  ]},
+  { cat: "Quick Bites & Pasta", items: [
+    { id: "qp1", name: "Salted French Fries", price: 100, desc: "Crisp golden potato fries served with ketchup & dip" },
+    { id: "qp2", name: "Peri-Peri Cheesy Fries", price: 130, best: true, desc: "Fries tossed in tangy peri-peri spice & warm cheese sauce" },
+    { id: "qp3", name: "Cheese Garlic Bread (4 Pcs)", price: 140, desc: "Toasted garlic baguette topped with molten mozzarella" },
+    { id: "qp4", name: "White Sauce Alfredo Pasta", price: 210, desc: "Penne tossed in creamy garlic-cheese sauce & veggies" },
+    { id: "qp5", name: "Pink Sauce Penne Pasta", price: 220, desc: "Rich blend of tangy tomato & velvety cream sauce" },
+    { id: "qp6", name: "Margherita Thin Crust Pizza", price: 230, desc: "Classic basil tomato sauce & melted mozzarella (8 inch)" }
+  ]},
+  { cat: "Bakery & Desserts", items: [
+    { id: "bd1", name: "Choco Fudge Brownie", price: 130, best: true, desc: "Warm gooey dark chocolate brownie with rich ganache" },
+    { id: "bd2", name: "Butter Croissant", price: 110, desc: "Flaky, freshly baked French-style golden butter croissant" },
+    { id: "bd3", name: "Brownie with Vanilla Ice Cream", price: 170, desc: "Warm chocolate brownie topped with creamy vanilla scoop" },
+    { id: "bd4", name: "Blueberry Cheesecake Slice", price: 190, desc: "Velvety baked cheesecake finished with blueberry compote" }
+  ]},
+  { cat: "Value Combos", items: [
+    { id: "vc1", name: "Cappuccino + Butter Croissant", price: 200, best: true, desc: "Perfect warm cafe pairing (20% festive offer eligible)" },
+    { id: "vc2", name: "Cold Coffee + Grilled Cheese", price: 240, desc: "Classic Cold Coffee with Classic Grilled Cheese Sandwich" },
+    { id: "vc3", name: "Hazelnut Latte + Paneer Tikka Sandwich", price: 299, desc: "Our two signature bestsellers in one value combo" }
+  ]}
+];
+let activeCat = "All";
+const cart = {};
+function renderTabs() {
+  const cats = ["All"].concat(MENU.map(g => g.cat));
+  document.getElementById("cat-tabs").innerHTML = cats.map(c =>
+    '<button type="button" class="' + (c === activeCat ? "tab-btn active" : "tab-btn") +
+    '" onclick="setCat(\'' + c.replace(/'/g, "\\'") + '\')">' + c + '</button>'
+  ).join("");
+}
+function setCat(c) { activeCat = c; renderTabs(); renderMenu(); }
+function renderMenu() {
+  const q = document.getElementById("search-input").value.trim().toLowerCase();
+  let html = "";
+  MENU.forEach(group => {
+    if (activeCat !== "All" && group.cat !== activeCat) return;
+    const filtered = group.items.filter(it => !q ||
+      it.name.toLowerCase().includes(q) ||
+      it.desc.toLowerCase().includes(q) ||
+      group.cat.toLowerCase().includes(q));
+    if (!filtered.length) return;
+    html += '<section><div class="cat-header"><h2>' + group.cat + '</h2><span class="cat-count">' + filtered.length + ' Items</span></div>';
+    filtered.forEach(it => {
+      const qty = cart[it.id] || 0;
+      const ctrl = qty > 0
+        ? '<div class="qty-pill"><button type="button" class="qty-btn" onclick="changeQty(\'' + it.id + '\',-1)">−</button><span class="qty-num">' + qty + '</span><button type="button" class="qty-btn" onclick="changeQty(\'' + it.id + '\',1)">+</button></div>'
+        : '<button type="button" class="add-btn" onclick="changeQty(\'' + it.id + '\',1)">+ Add</button>';
+      html += '<div class="item-card"><div class="item-info"><div class="item-title"><span class="veg-icon"></span><span>' + it.name + '</span>' + (it.best ? '<span class="tag-best">Bestseller</span>' : '') + '</div><div class="item-desc">' + it.desc + '</div><div class="item-price">₹' + it.price + '</div></div><div>' + ctrl + '</div></div>';
+    });
+    html += '</section>';
+  });
+  document.getElementById("menu-list").innerHTML = html || '<div class="empty-msg">Koi item match nahi hua. Search clear karke dekho.</div>';
+}
+function changeQty(id, d) {
+  const n = Math.max(0, (cart[id] || 0) + d);
+  n ? cart[id] = n : delete cart[id];
+  renderMenu(); updateBar();
+}
+function updateBar() {
+  let tq = 0, tp = 0, lines = [];
+  MENU.forEach(g => g.items.forEach(it => {
+    const q = cart[it.id] || 0;
+    if (q) { tq += q; tp += q * it.price; lines.push("- " + it.name + " x" + q + " (₹" + (q * it.price) + ")"); }
+  }));
+  const sb = document.getElementById("summary-box");
+  sb.hidden = !tq;
+  if (tq) {
+    document.getElementById("summary-count").textContent = tq === 1 ? "1 item" : tq + " items";
+    document.getElementById("summary-total").textContent = "₹" + tp;
+  }
+  const tbl = document.getElementById("table-no").value.trim();
+  const note = document.getElementById("cooking-note").value.trim();
+  let msg = lines.length ? "Hi Brew & Bite Cafe, I want to order:\n" + lines.join("\n") + "\nMenu Total: ₹" + tp : "Hi Brew & Bite Cafe, I want to place an order.";
+  if (tbl) msg += "\nTable No.: " + tbl;
+  if (note) msg += "\nNote: " + note;
+  document.getElementById("wa-link").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+}
+function getSiteUrl() { return window.location.href.split("#")[0]; }
+function openQR() {
+  const u = getSiteUrl();
+  document.getElementById("qr-url-text").textContent = u;
+  document.getElementById("qr-fallback").hidden = true;
+  const img = document.getElementById("qr-img");
+  img.hidden = false;
+  img.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(u);
+  document.getElementById("qr-modal").hidden = false;
+}
+function qrFailed() {
+  document.getElementById("qr-img").hidden = true;
+  document.getElementById("qr-fallback").hidden = false;
+}
+function closeQR() { document.getElementById("qr-modal").hidden = true; }
+function copyLink() {
+  const b = document.getElementById("copy-btn");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(getSiteUrl()).then(() => {
+      b.textContent = "Copied!";
+      setTimeout(() => { b.textContent = "Copy Link"; }, 1500);
+    }).catch(() => { b.textContent = "Select URL"; });
+  } else b.textContent = "Select URL";
+}
+renderTabs(); renderMenu(); updateBar();
+</script>
+</body>
+</html>
